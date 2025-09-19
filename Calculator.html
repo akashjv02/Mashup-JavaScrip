@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Calculator</title>
+</head>
+<body>
+	<div style="text-align: center;">
+		<h1><b>CALCULATOR</b></h1><br><br>
+
+		<input type="number" name="fnum" placeholder="Enter first number" id="num1">
+
+		<select id="operators">
+			<option value="+">+</option>
+			<option value="-">-</option>
+			<option value="*">*</option>
+			<option value="/">/</option>
+		</select>
+
+		<input type="number" name="snum" placeholder="Enter second number" id="num2"><br><br>
+
+		<button onclick="calculate()"><b>=</b></button><br><br>
+
+		<h3>Result: <span id="result"></span> </h3>
+
+		<script>
+
+			function add(x, y) {
+				return x + y;
+			}
+
+			function subtract(x, y) {
+				return x - y;
+			}
+
+			function multiply(x, y){
+				return x * y;
+			}
+
+			function divide(x, y) {
+				if (y === 0 ) {
+					return "Can't divide by zero"
+				}
+				return x / y;
+			}
+
+			//print result function
+			function printResult(value) {
+				document.getElementById("result").innerText = value;
+			}
+
+			//canculation section
+			function calculate() {
+				let x = parseFloat(document.getElementById("num1").value);
+				let y = parseFloat(document.getElementById("num2").value);
+				let operators = document.getElementById("operators").value;
+
+				let result;
+
+				if (operators === "+") {
+					result = add(x, y);
+				}else  if (operators === "-") {
+					result = subtract(x, y);
+				}else if (operators === "*") {
+					result = multiply(x, y);
+				}else if (operators === "/") {
+					result = divide(x, y);
+				}
+
+
+				printResult(result);
+
+			}
+
+
+		</script>
+		
+
+	</div>
+	
+
+</body>
+</html>
+
+
+
+
+git config --global user.name "akashjv02"
+git config --global user.email "akashjv02@gmail.com"
+
+https://github.com/https://github.com/akashjv02/Home-Work-Folder1.git 
